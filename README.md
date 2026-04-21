@@ -2,6 +2,8 @@
 
 Opinionated Claude Code skills for making games fun and gamifying products without slipping into dark patterns.
 
+**Standalone.** No dependencies on gstack or any other skill system — install and use independently.
+
 ## Skills
 
 ### `/make-it-fun`
@@ -27,9 +29,12 @@ Both skills share:
 - Intent-elicitation flow with game/product-specific sub-options (never generic boxes)
 - Office-hours-style BAD/GOOD pushback on abstract picks, scope balloons, or dark-pattern asks
 - All estimates **effort-based** (S/M/L, or 1pt/3pt/8pt) — never time-based
+- Personalization gate (loops back for more context if it can't generate ≥4 game/product-specific sub-options)
+- Describe-the-feel fallback on every topic (plain-language experience descriptions for users who don't know industry terminology)
+- Mode-switch escape hatch (if 3 intents conflict with the chosen mode, pauses to re-classify)
 - Fresh-context reviewer subagent, advisory (max 3 iterations)
-- Output to `~/.gstack/projects/{slug}/{user}-{branch}-{skill}-{datetime}.md`
-- Handoff to `/work` or `/blueprint` for execution (no auto-chaining)
+- Output to `~/.pgs/audits/{slug}/{datetime}-{skill}.md` (slug = repo name → CWD basename → `standalone`)
+- Optional handoff to any execution skill (`/work`, `/blueprint`, or your own flow) — no auto-chaining, no hard dependency
 
 ## Design principles
 
@@ -56,10 +61,12 @@ ln -sf prithvi-gaming-stack/gamify gamify
 
 ## Roadmap
 
-- **v0.1.0** — `/make-it-fun` and `/gamify` v1 (this release)
-- **v0.2.0** (candidate) — `SKILL.md.tmpl` templating, gstack-telemetry hooks, Codex/OpenAI shadow copies
-- **v0.3.0** (candidate) — analytics mode for post-launch games (CPI / D1 / D7 tuning loop, Type 1 fun from the design doc)
-- **v0.4.0** (candidate) — `/level-design` skill (per-level churn analysis, difficulty curve tuning)
+- **v0.1.0** — `/make-it-fun` and `/gamify` v1
+- **v0.1.1** — bug fixes (Phase 2d scoping, personalization gate, T7 seed catalog, mode-switch hatch), describe-the-feel fallback, standalone decoupling from gstack (this release)
+- **v0.2.0** (candidate) — visual evidence hook (screenshot/video/browse integration), Mermaid diagrams in output docs, expanded reference library with anti-patterns, lifecycle + team-size context in Phase 1
+- **v0.3.0** (candidate) — `/juice-pass`, `/playtest`, `/cpi-audit` as separate focused skills
+- **v0.4.0** (candidate) — analytics mode for post-launch games (CPI / D1 / D7 tuning loop, Type 1 fun from the design doc)
+- **v0.5.0** (candidate) — `/level-design` skill (per-level churn analysis, difficulty curve tuning)
 
 ## Contributing
 

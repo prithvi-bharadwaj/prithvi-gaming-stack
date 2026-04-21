@@ -7,6 +7,49 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-04-21
+
+### Fixed
+- **`/make-it-fun` Phase 2(d) dead branch.** The skill referenced "run Scoping
+  sub-mode first" for mode d (unsure) but the sub-mode body was undefined.
+  Added Phase 2a with three scoping questions — 10-second fun test, session
+  length, return hook — that recommends a mode before re-entering Phase 3.
+- **Personalization gate.** The promise "never present the generic list alone"
+  was unenforceable — the model could fall back to generic sub-options when
+  Phase 1 context was thin. Added a gate: if <4 game/product-specific
+  sub-options are available, loop back to Phase 1 and ask clarifying questions
+  before eliciting.
+- **`/gamify` T7 dark-pattern catalog.** T7 forced users to name a risk but
+  didn't seed the list, assuming they already knew what dark patterns were.
+  Added a starter catalog of 10 dark-pattern categories with plain-language
+  descriptions (extrinsic-kills-intrinsic, loss aversion, FOMO, vulnerable-
+  population targeting, pay-to-advance gatekeeping, etc.).
+- **Mid-run mode switch.** No path existed for correcting the mode after
+  elicitation had started. Added an escape hatch: if three intents conflict
+  with the chosen mode, the skill pauses and offers (1) switch modes and
+  re-ask, (2) keep going and flag the mismatch, or (3) re-describe and
+  re-classify.
+
+### Added
+- **Describe-the-feel fallback** on every topic. Users who don't know
+  game-dev or gamification terminology can pick from plain-language experience
+  descriptions (e.g. *"a ticking clock that makes you rush"*) which the skill
+  maps back to industry terms with example games or products. Every topic's
+  sub-option list now ends with *"❓ I don't know what these mean — describe
+  them by feel."*
+
+### Changed
+- **Standalone — no gstack dependency.** Output path moved from
+  `~/.gstack/projects/{slug}/{user}-{branch}-{skill}-{datetime}.md` to
+  `~/.pgs/audits/{slug}/{datetime}-{skill}.md`. `{slug}` derives from the
+  git remote name, CWD basename, or falls back to `standalone`.
+- **Handoff language is now optional.** Removed hard references to `/work`
+  and `/blueprint`. They're mentioned as examples only — the skill doesn't
+  require any specific execution skill to exist.
+- **README updated** to reflect standalone install (no gstack or plugin
+  system required) and new output path convention.
+- **`VERSION`** bumped to 0.1.1.
+
 ## [0.1.0] — 2026-04-21
 
 ### Added
@@ -42,5 +85,6 @@ These are deliberate v0.1.0 omissions — tracked for future releases:
 - No cross-linking to prior designs (no office-hours Phase 2.5 equivalent)
 - No analytics mode (Type 1 fun — CPI/D1/D7 tuning loop)
 
-[Unreleased]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/releases/tag/v0.1.1
 [0.1.0]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/releases/tag/v0.1.0
