@@ -7,6 +7,96 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.2] — 2026-04-22
+
+### Fixed (all 17 issues from the red-team test report)
+
+**Critical:**
+- **Sub-option labels no longer contradict Pattern 1 BAD example.** Added
+  explicit "bare sub-option rule" + rewrote Pattern 1 as **per-topic
+  BAD/GOOD pairs** (one for each T1-T9 topic in `/make-it-fun` and each
+  T1-T6 topic in `/gamify`). Bare labels now fire pushback regardless of
+  whether they appear on the menu.
+- **Describe-the-feel canned templates for every topic.** Previously only
+  T1 was scaffolded; now T1-T9 (make-it-fun) and T1-T7 (gamify) all have
+  complete plain-language feel templates with industry-term mappings +
+  example products/games.
+- **Personalization gate made objective.** Requires ≥4 sub-options each
+  containing a concrete noun from Phase 1 evidence, not subjective
+  "specific" judgment. Generic umbrella + theme paint-job no longer passes.
+
+**High:**
+- **S1 is now wired into the mode recommendation tally.** Keyword buckets:
+  *collect/unlock/new/rare* → b; *reflex/score/timing/dodge* → a;
+  *master/build/story/explore* → c. Tie-breaking defined (S2 > S3 > S1,
+  default to mode a if all unclear).
+- **Game/product name prompt in Phase 1** — used as the slug. No more
+  `Sandbox/` style collisions across different projects.
+- **Pattern 3 scope-balloon threshold unified to "6 or more"** (was
+  inconsistent between "6+" and ">5" across sections).
+- **Scoping section added to Phase 5 output template.** Phase 2a S1/S2/S3
+  answers, recommendation, and any user-discrepancy now have a home.
+- **Phase 1 clarifier** no longer blocks the mode d path — if the user
+  says they don't know what they're making, skip the thin-description
+  clarifier and route to Phase 2a.
+
+**Medium:**
+- T6 *"(mostly mode a)"* hedge dropped.
+- Pushback budget clarified: **2 total per topic across all patterns**.
+- Smart-skip tightened: requires **verb + concrete noun** (category match
+  alone doesn't qualify).
+- Monopoly GO example swapped out of `/gamify` T1 feel template (was
+  wrong-mode — mobile game in a habit/health slot). Replaced with Finch
+  and Fabulous.
+- "Mode-switch in a row" counter explicitly does NOT reset on smart-skip.
+
+**Low:**
+- Plain-language check for describe-the-feel: *"if a sentence requires a
+  defined industry term to understand, rewrite it."*
+- **Echo-and-confirm** after feel-picks: *"Want to change any of these
+  before we move on?"*
+- **T7 presented in batches of 3-4** in describe-the-feel mode (was wall
+  of 10 items).
+
+### Added
+
+- **Phase 1b — Competitive landscape scan (optional).** Both skills now
+  offer a WebSearch-powered scan of current top-chart mobile games
+  (`/make-it-fun`) or apps (`/gamify`) by genre/category. Returns 3-5
+  current top titles with one-line mechanic notes, feeds into Phase 3
+  personalization and the output doc's Reference library. User-gated
+  (asks permission because it sends a generalized category query externally).
+- **Banned phrases expanded** on both skills: "Okay, noted", "Got it",
+  "Makes sense" — common LLM capitulation tells.
+
+### Changed — ethical reframe of `/gamify`
+
+- **Neutral stance on engagement tactics.** Some businesses legitimately
+  need aggressive mechanics (loss aversion in finance, FOMO in e-commerce,
+  variable reinforcement in social). The skill now **surfaces tradeoffs**
+  instead of refusing to implement. Dropped "anti-gamification audit" /
+  "dark-pattern" framing.
+- **T7 renamed** from *"Where could gamification HURT the product?"* to
+  **"Engagement tradeoff audit"** — mandatory, but it's information, not
+  gatekeeping. User sees business/regulatory/trust cost for each mechanic
+  and decides with eyes open.
+- **T7 catalog reframed.** Same 10 entries, now labeled as *"engagement
+  patterns with known tradeoffs"* (not *"dark patterns to avoid"*). Each
+  includes the tradeoff in plain language (short-term lift vs long-term
+  churn, regulatory exposure, etc.) so the user picks informed.
+- **Pattern 2 (dark-pattern refusal) removed** from pushback patterns.
+  Replaced with **Pattern 2 (mode mismatch)** and **Pattern 4 (forced
+  engagement as tradeoff, not refusal)** — still pushes back on
+  nag-notifications by quantifying the tradeoff, but doesn't refuse.
+- **"Do not" updated:** added *"Refuse to help the user implement a
+  mechanic they've chosen — your job is to surface tradeoffs, not to
+  moralize."*
+- **Output doc section renamed** from "Anti-Gamification Audit" to
+  "Tradeoff Audit".
+
+### Version
+- `VERSION` bumped to 0.1.2.
+
 ## [0.1.1] — 2026-04-21
 
 ### Fixed
@@ -85,6 +175,7 @@ These are deliberate v0.1.0 omissions — tracked for future releases:
 - No cross-linking to prior designs (no office-hours Phase 2.5 equivalent)
 - No analytics mode (Type 1 fun — CPI/D1/D7 tuning loop)
 
-[Unreleased]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/releases/tag/v0.1.2
 [0.1.1]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/releases/tag/v0.1.1
 [0.1.0]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/releases/tag/v0.1.0
