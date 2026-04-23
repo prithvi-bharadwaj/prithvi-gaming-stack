@@ -238,6 +238,155 @@ After each batch, ask if they want to see more or move on.
 - **Two pushbacks total per topic.**
 - **T7 is mandatory** — tradeoff surfacing, not refusal.
 
+## Phase 3b — Designer-lens audit (v0.1.4)
+
+Three lenses from world-class product designers, each a 3-probe pass. **Gated by mode + override conditions** so the skill matches the product being built.
+
+### Decision tree
+
+```
+ALWAYS ON → Norman (usability — every product needs it)
+
+Mode a (habit/health/learning):  Norman + Eyal
+                                 Fadell ONLY IF near-launch stage
+
+Mode b (social/community):       Norman + Eyal + Fadell
+                                 (engagement + craft both competitive)
+
+Mode c (professional):           Norman only
+                                 Eyal and Fadell off by default — pros
+                                 resent engagement hooks and craft-flexing.
+                                 Override if user explicitly wants polish audit.
+
+Mode d (finance/commerce):       Norman + Eyal + Fadell
+                                 (craft signals trust; loops drive
+                                 engagement-heavy categories)
+```
+
+**Override gates:**
+- Force Eyal OFF if user flagged product as explicitly low-lock-in / utility-only (EY3 option 4)
+- Force Fadell OFF if product is prototype-stage (premature polish)
+- Force Fadell ON if user explicitly requests a polish audit
+
+**All 9 probes are multi-choice with pre-chewed assumed answers.** Each is a single AskUserQuestion with the options below + *Other* + **❓ describe by feel** fallback. **Never ask open-ended "name the X"** — users who aren't product designers can't answer them.
+
+---
+
+### Norman lens — always on (usability)
+
+**N1. Signifier clarity.** *Does the user know the mechanic exists and what it does?*
+- Fully signified — new users see and understand within first session, unassisted
+- Partially — visible but users need to be told what it does
+- Hidden — in the product but most users don't notice it
+- Not yet implemented — conceptual only
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** options 2 or 3 → fix: *"Signify the mechanic clearly — first-session callout, on-screen label, or persistent visual anchor. References: LinkedIn profile-strength meter, Apple Fitness ring visibility on every screen. (S)"*
+
+**N2. Feedback quality.** *When the user takes the action, what happens?*
+- Fast + specific + satisfying — animation + sound + state change within 100ms
+- Acknowledged but generic — default toast / system notification
+- Delayed or buried — feedback lands in a feed, late, or not at all
+- No feedback yet designed
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** options 2, 3, or 4 → fix: *"Design in-context feedback — immediate visual + audio + state change. References: Duolingo XP pop, Strava segment ding, Headspace session-end chime. (M)"*
+
+**N3. Mistake prevention.** *Can the user accidentally undo or destroy progress?*
+- Constrained — accidental loss is impossible (auto-freeze, undo window)
+- Mostly safe — unlikely but possible (manual freeze purchase)
+- Partially risky — common mistakes can cost progress
+- No safeguards — any slip kills progress
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** options 3 or 4 → fix: *"Add a constraint — auto-freeze, undo window, or explicit confirm step for destructive actions. (S)"*
+
+---
+
+### Eyal lens — gated (Hook Model)
+
+Only runs if gated ON per decision tree. **Hook Model: Trigger → Action → Variable Reward → Investment.** Each probe maps to one loop element.
+
+**EY1. Trigger type.** *What brings the user back into the loop?*
+- Internal trigger — user associates emotion or state with opening the app (boredom → TikTok, anxiety → Headspace)
+- External trigger — push, email, notification, widget
+- Both — external seeds the loop, internal sustains it (ideal)
+- No clear trigger yet
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** option 1 (internal only) for new products → fix: *"Add an external trigger. New users don't have internal triggers formed yet. (M)"* Option 2 (external only) → fix: *"Design the internal trigger. Name the emotion or life-moment that pulls the user in after they mute notifications. (M)"* Option 4 → fix: *"Define the trigger explicitly. Name the exact moment the user feels compelled to open. (S)"*
+
+**EY2. Variable reward.** *Is the payoff predictable or variable?*
+- Highly variable — user never knows exactly what they'll get (TikTok feed, Duolingo chests, Monopoly GO dice)
+- Partially variable — some randomness on a predictable core (Strava personal records, Spotify Wrapped year-end)
+- Fully predictable — same outcome every time
+- Reward isn't the point (utility loop, e.g. banking balance view)
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** option 3 for engagement products → fix: *"Layer variance on the reward. Fully-predictable rewards fatigue fast. References: Snapchat Streak bonus randomizer, Duolingo chest pops with variable XP. (M)"*
+
+**EY3. Investment / switching cost.** *What does the user accumulate that makes leaving painful?*
+- High — irreplaceable content, connections, history, earned status (LinkedIn profile, Duolingo streak+xp+skill-tree, Strava 5-year history)
+- Moderate — some history or state, but replaceable
+- Low — no real accumulation; user could switch to a competitor tomorrow
+- Anti-goal — wants a low-lock-in product
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** option 3 for engagement products → fix: *"Add an investment dimension — personalized content, friend graph, earned titles, history dashboards. Without investment, churn is the default. (L)"* Option 4 → flag: *"User flagged low-lock-in intent; Eyal lens doesn't apply. Skip EY2/EY3 going forward."*
+
+---
+
+### Fadell lens — gated (craft)
+
+Only runs if gated ON per decision tree.
+
+**F1. Micro-moment polish.** *In the 500ms after the user takes the action, what's the response?*
+- Flagship — custom animation, bespoke sound, haptic, feels designed
+- Category-competitive — matches what top apps in the category ship
+- Default — system-native transitions, default sounds
+- None — instant state change with no visual/audio response
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** options 3 or 4 → fix: *"Design a custom micro-moment for this action, under 500ms. References: Duolingo owl reaction, Apple Fitness ring close, Peloton milestone confetti. (M)"*
+
+**F2. Cross-layer coherence.** *Does the mechanic feel like it belongs, or is it bolted on?*
+- Native — visual, tone, copy match the rest of the product exactly
+- Mostly coherent — occasional visual or tonal mismatches
+- Bolted on — clearly different designer / stock template / spec-document language
+- Prototype — too early to tell
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** options 2 or 3 → fix: *"Coherence pass — align copy tone, typography, color, spacing to the core product. Engagement mechanics usually get added hastily and look foreign. (M)"*
+
+**F3. Detail thoroughness.** *Which micro-details are actually covered? (multi-select what's done)*
+- Empty state — first time the user sees this
+- Success state — mechanic triggered, full celebration
+- Failure state — mechanic broken (e.g., streak lost, goal missed)
+- Edge-state transitions — about-to-lose-streak warning, mid-action undo
+- Accessibility — screen reader, dynamic type, color contrast
+- Notifications copy — not generic "you did a thing", product-specific voice
+- International / i18n — non-English states readable, truncation handled
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** each unchecked item → fix: *"Cover missing state: {item}. (S each; combined can be M-L)"*
+
+---
+
+### Designer-lens integration
+
+- Each probe that surfaces a gap writes one fix into the Fix List, tagged `[Norman]`, `[Eyal]`, or `[Fadell]`.
+- Probes that pass cleanly appear in the output doc's Designer-lens pass section as "pass" but don't generate fixes.
+- **Fix-list prioritization:** Norman gaps first (usability failures break everything), then Eyal (no loop = no engagement), then Fadell (polish).
+
 ## Phase 4 — Diagnosis
 
 Per intent: does current product deliver? File paths or described-design delivery. Gap → fix.
@@ -266,6 +415,11 @@ Write to `~/.pgs/audits/{slug}/{datetime}-gamify.md` (mkdir -p first).
 
 ## Design Intent
 Per-topic narrative.
+
+## Designer-lens pass (Phase 3b)
+- **Norman:** always ran. N1 / N2 / N3 answers + fixes generated.
+- **Eyal:** {ran / skipped because {reason — mode c, or low-lock-in flagged}}. If ran: EY1 / EY2 / EY3 answers + fixes.
+- **Fadell:** {ran / skipped because {reason — mode c or prototype stage}}. If ran: F1 / F2 / F3 answers + fixes.
 
 ## Tradeoff Audit
 For each T1-T6 mechanic the user picked + any T7 explicit picks: the tradeoff in plain language. This is **information, not judgment**. Always present.

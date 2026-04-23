@@ -7,6 +7,49 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.4] — 2026-04-23
+
+### Added
+
+- **Phase 3b — Designer-lens audit** in `/gamify`. Three lenses from
+  world-class product designers, each a 3-probe pass:
+  - **Don Norman (always on)** — signifier clarity, feedback quality,
+    mistake-prevention constraints. Usability foundation — the user must
+    see, understand, and safely use the mechanic.
+  - **Nir Eyal (gated)** — Hook Model: trigger type, variable reward,
+    investment / switching cost. Catches "added a mechanic but no
+    engagement loop forms" failures. Trained under Fogg at Stanford,
+    author of *Hooked* (2014).
+  - **Tony Fadell (gated)** — micro-moment polish, cross-layer coherence,
+    detail thoroughness (empty/success/failure/edge/a11y/notifications/
+    i18n states). Craft level. Author of *Build* (2022).
+- **Decision tree for lens gating:**
+  - Mode a (habit/health/learning): Norman + Eyal; Fadell only if near-launch
+  - Mode b (social/community): Norman + Eyal + Fadell
+  - Mode c (professional): Norman only — pros resent engagement hooks and craft-flexing
+  - Mode d (finance/commerce): Norman + Eyal + Fadell
+  - Override: force Eyal OFF if user flagged product as low-lock-in / utility-only
+  - Override: force Fadell OFF if prototype stage
+  - Override: force Fadell ON if user explicitly requests polish audit
+- **All 9 probes multi-choice** with pre-chewed answers + *Other* +
+  **❓ describe-by-feel**, matching the `/make-it-fun` v0.1.3 pattern.
+- **Per-probe gap rules** — each answer maps to a fix list entry with
+  S/M/L effort and lens tag (`[Norman]`, `[Eyal]`, `[Fadell]`).
+
+### Changed
+- Phase 5 output doc template gains a **Designer-lens pass** section
+  between Design Intent and Tradeoff Audit.
+- VERSION bumped to 0.1.4.
+
+### Why Eyal over Fogg
+Eyal's Hook Model (*Trigger → Action → Variable Reward → Investment*) is
+more directly about product engagement loops than Fogg's broader B=MAP
+behavior change model. Given `/gamify`'s explicit neutrality on engagement
+tactics (v0.1.2) and focus on building loops (not changing general
+behavior), Eyal fits the skill's use case. Fogg remains a reasonable
+alternative swap (~50-line edit) for future maintainers who prefer the
+academically-rigorous model over the engagement-specific one.
+
 ## [0.1.3] — 2026-04-22
 
 ### Added
@@ -216,7 +259,8 @@ These are deliberate v0.1.0 omissions — tracked for future releases:
 - No cross-linking to prior designs (no office-hours Phase 2.5 equivalent)
 - No analytics mode (Type 1 fun — CPI/D1/D7 tuning loop)
 
-[Unreleased]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/releases/tag/v0.1.4
 [0.1.3]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/releases/tag/v0.1.3
 [0.1.2]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/releases/tag/v0.1.2
 [0.1.1]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/releases/tag/v0.1.1
