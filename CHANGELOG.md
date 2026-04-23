@@ -7,6 +7,47 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.3] — 2026-04-22
+
+### Added
+
+- **Phase 3b — Designer-lens audit** in `/make-it-fun`. Three lenses from
+  world-class game designers, each a 3-probe pass:
+  - **Miyamoto (always on)** — testing reality, kill-your-darlings check,
+    polish level. Gut / feel / universal playability.
+  - **Meier (gated)** — decision type, dominant-strategy check, covert
+    depth. Interesting-decisions structure.
+  - **Koster (gated)** — what's learned, pattern-exhaustion estimate,
+    variety signal. Pattern-curriculum theory.
+- **Decision tree for lens gating** — simple games don't drown in theory:
+  - Mode a: Miyamoto only (override adds Meier if shop 3+ currencies,
+    roguelike runs, or branching)
+  - Mode b: Miyamoto + Meier (Koster only if 20h+ target, roguelike
+    unlock tree, deck-building, or heavy live-ops)
+  - Mode c: All three (skip Meier if narrative-linear, skip Koster if
+    session <3min or one-shot <6h)
+- **All 9 probes are multi-choice with pre-chewed assumed answers.** No
+  open-ended "name the most interesting decision" prose questions. Users
+  who aren't game designers can actually answer now. Same pattern as
+  Phase 3 topics: multi-choice + *Other* + **❓ describe by feel**.
+- **Per-probe gap rules** — each probe's possible answers map directly to
+  fix-list entries with S/M/L effort and explicit lens tags
+  (`[Miyamoto]`, `[Meier]`, `[Koster]`).
+
+### Changed
+
+- Phase 5 output doc template gains a **Designer-lens pass** section
+  between Design Intent and Diagnosis, showing which lenses ran, which
+  probes passed, which generated fixes.
+- **Fix-list prioritization rule:** Miyamoto gaps come first (feel
+  failures render structure/theory fixes useless), then Meier, then Koster.
+
+### Not applied to `/gamify`
+
+Game-designer lenses are specific to games. A product-designer equivalent
+pass for `/gamify` (candidates: Tony Fadell, Julie Zhuo, BJ Fogg) is a
+future release.
+
 ## [0.1.2] — 2026-04-22
 
 ### Fixed (all 17 issues from the red-team test report)
@@ -175,7 +216,8 @@ These are deliberate v0.1.0 omissions — tracked for future releases:
 - No cross-linking to prior designs (no office-hours Phase 2.5 equivalent)
 - No analytics mode (Type 1 fun — CPI/D1/D7 tuning loop)
 
-[Unreleased]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/releases/tag/v0.1.3
 [0.1.2]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/releases/tag/v0.1.2
 [0.1.1]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/releases/tag/v0.1.1
 [0.1.0]: https://github.com/prithvi-bharadwaj/prithvi-gaming-stack/releases/tag/v0.1.0

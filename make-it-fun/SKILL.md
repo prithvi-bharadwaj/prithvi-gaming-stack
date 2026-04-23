@@ -301,6 +301,155 @@ Generic umbrella → personalize with concrete nouns from Phase 1:
 - **Scope balloon (Pattern 3):** fires at 6 or more total intents.
 - **Two pushbacks total per topic**, across all patterns.
 
+## Phase 3b — Designer-lens audit (v0.1.3)
+
+Three lenses from world-class game designers, each a 3-probe pass. **Gated by mode + override conditions** so simple games don't drown in theory.
+
+### Decision tree
+
+```
+ALWAYS ON → Miyamoto (gut / feel / universal playability)
+
+Mode a (snack):     Miyamoto only
+                    OVERRIDE (add Meier) if: shop 3+ currencies,
+                    roguelike runs, or branching mid-session
+
+Mode b (collector): Miyamoto + Meier
+                    Koster ONLY IF: 20h+ target, roguelike unlock
+                    tree, deck-building, or heavy live-ops
+
+Mode c (systems):   Miyamoto + Meier + Koster
+                    Skip Meier IF: narrative-linear / walking-sim
+                    Skip Koster IF: session <3min or one-shot <6h
+
+Mode d:             Routed through Phase 2a → apply recommended mode's rules
+```
+
+**All 9 probes are multi-choice with pre-chewed assumed answers.** Each is a single AskUserQuestion with the options below + *Other* + **❓ describe by feel** fallback (same pattern as Phase 3 topics). **Never ask open-ended "name the X" questions in this phase** — users who aren't game designers can't answer them.
+
+---
+
+### Miyamoto lens — always on
+
+**M1. Testing reality.** *Pick the closest to your situation:*
+- I've watched 3+ non-gamers play recently, and I noticed specific mistakes
+- I've watched 1-2 people but they were friends or family who play games
+- I've shown it to people but described it while they played (not silently)
+- I haven't put this in anyone's hands yet
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** options 3 or 4 → generate fix: *"Before any more features: watch 3 non-gamers play silently for 30 seconds each. Note what they do wrong. That's your first audit. (Effort: S — it's a lunchtime task.)"*
+
+**M2. Kill-your-darlings check.** *Think about the feature you'd most hate to cut. Which describes it?*
+- It's load-bearing — the game collapses without it
+- It's the core hook, but could probably be simpler
+- It's a cool side-system I'm attached to but players don't use much
+- I added it because it seemed fun in theory but hasn't landed
+- I have too many to pick one (scope red flag)
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** option 3 → fix: *"Remove or hide {side-system}; measure impact. If nobody notices, it's dead weight. (M)"* Option 4 → fix: *"Cut or rebuild {untested feature}. (M)"* Option 5 → scope-balloon flag, cross-reference Pattern 3.
+
+**M3. Polish level.** *Rate your current game feel:*
+- Juicy — screen shake, sound, particles, all tuned
+- Functional — responds cleanly but no personality yet
+- Minimal — plain animations, default engine sounds, no particles
+- Placeholder — graybox / programmer art, no feel work yet
+- I'm not sure what "feel" means
+- **❓ describe by feel**
+
+**Gap rule:** options 3 or 4 → fix: *"Polish gate — before any new feature, run a juice pass on the core action. References: Vlambeer's Nuclear Throne, Nijman's Art of Screenshake. (M)"* Option 5 → auto-trigger describe-the-feel for T3 Juice with canned examples.
+
+---
+
+### Meier lens — gated
+
+Only runs if gated ON per the decision tree (mode b/c, or mode a with override).
+
+**E1. Decision type.** *Which best describes the decisions your player makes in a session?*
+- Risk/reward choices — safe path vs. big-reward path (shortcut, fever, roll again)
+- Resource allocation — spend coins/energy/time on X or Y
+- Build choices — deck, loadout, team composition
+- Pathing choices — which level, biome, or branch next
+- Moment-to-moment skill plays — not really "decisions", execution
+- No real decisions — player follows the one available path
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** option 6 → flag: *"This is a pure-skill game. The rest of the Meier lens doesn't apply — skip to Koster or Phase 4."* Option 5 in mode c → possible mode mismatch (Pattern 2 territory).
+
+**E2. Dominant strategy.** *Does one strategy always win or feel clearly best?*
+- Yes, clearly one best build/path/upgrade — others are worse
+- Maybe 2-3 roughly-equal top strategies; rest are weaker
+- Many viable strategies for different player styles
+- I haven't played enough to know
+- The game doesn't really have "strategies" — pure skill
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** option 1 → fix: *"Dominant-strategy balance pass. The strategy '{user-named or inferred}' is too strong — either nerf it or buff adjacent strategies to match. (M)"* Option 4 → fix: *"Play 5 full sessions before next audit; you can't design balance for a game you haven't mastered. (S, but non-negotiable)"*.
+
+**E3. Covert depth.** *Is there depth a new player wouldn't see but a veteran relies on?*
+- Yes — intentional tech, timing, or synergies that reveal over time
+- Some emergent interactions players discover, nothing intentional
+- Not really — the game shows you everything up front
+- The game is too new to know
+- I don't want depth — it should be immediately transparent
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** option 3 in mode c → fix: *"Add intentional covert depth. Example: a second-order mechanic that only matters when two systems interact (Balatro joker synergies). Without it, mode c game has a ~10-hour ceiling. (L)"* Option 5 → confirm mode (player may be in wrong mode).
+
+---
+
+### Koster lens — gated
+
+Only runs if gated ON per the decision tree (mode c, or mode a/b with override for 20h+ targets).
+
+**K1. What's learned (multi-select).** *What does the player LEARN over time? Pick any that apply:*
+- Reflexes / timing — react faster, read enemies sooner
+- Spatial memory — layouts, enemy placements, level shortcuts
+- System mastery — how mechanics interact, synergies, edge cases
+- Meta-strategy — what to prioritize long-term, resource planning
+- Social / community knowledge — meta tier lists, community-discovered tech
+- Mostly nothing — challenge stays flat across the game
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** only option 6 selected → fix: *"Pattern-curriculum gap. Your game has no layered learning. Either shorten the play-time target or add at least one progression of learnable patterns (example: Hollow Knight's movement tech tree). (L)"* Options 5 without 1-4 → fix: *"Game has community meta but no internal learning. That's a gacha pattern — decide if that's intended."*
+
+**K2. Pattern exhaustion.** *Honest estimate — when does a player "finish learning" your game?*
+- Within the first session (1-2 hours) — it's a quick hit
+- A few sessions (5-15 hours) — learn it, feel done
+- Weeks of play (50-100 hours) — deep mastery arc
+- Effectively never (500+ hours) — emergent systems keep teaching
+- I haven't thought about this yet
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** option 5 → flag: *"No stated playtime ceiling. That's fine for a side project; for a shipped product, pick a target."* Option 1 with mode c → mode mismatch (Pattern 2). Option 3 or 4 with mode a → fix: *"Your target ceiling exceeds what mode a can usually sustain. Consider switching modes or proving out the 100h loop first."*
+
+**K3. Variety signal.** *When your game has randomness or variety, is it mostly:*
+- Teachable patterns — RNG that players learn to read and react to
+- Mostly noise — random stuff players can't really learn, just reacts to
+- Mix of both — deliberate balance
+- No randomness — fully deterministic
+- I haven't distinguished these
+- *Other*
+- **❓ describe by feel**
+
+**Gap rule:** option 2 → fix: *"Random noise ≠ replayability. Convert key variance to teachable patterns (enemy attack tells, drop tables with learnable weights) or reduce it. (M)"*
+
+---
+
+### Designer-lens integration
+
+- Each probe that surfaces a gap writes one fix into the Fix List, tagged `[Miyamoto]`, `[Meier]`, or `[Koster]`.
+- Probes that pass cleanly are not mentioned in the fix list but ARE shown in the output doc's Designer-lens pass section as pass/fail.
+- Fix-list prioritization rule: **Miyamoto gaps come first** (feel failures render structure/theory fixes useless), then Meier, then Koster.
+
 ## Phase 4 — Diagnosis
 
 For each selected intent:
@@ -339,6 +488,11 @@ Write to `~/.pgs/audits/{slug}/{datetime}-make-it-fun.md` (mkdir -p first).
 
 ## Design Intent
 Per-topic narrative, in the designer's own words.
+
+## Designer-lens pass (Phase 3b)
+- **Miyamoto:** always ran. M1 / M2 / M3 answers + fixes generated.
+- **Meier:** {ran / skipped because {reason — mode a with no overrides, or narrative-linear}}. If ran: E1 / E2 / E3 answers + fixes.
+- **Koster:** {ran / skipped because {reason — mode a, or session <3min, or one-shot <6h}}. If ran: K1 / K2 / K3 answers + fixes.
 
 ## Diagnosis
 Per-topic: intent / current state / gap.
